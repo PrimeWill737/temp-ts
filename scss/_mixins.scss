@@ -1,0 +1,212 @@
+// Glassmorphism Mixins
+@mixin glass-effect($opacity: 0.06, $blur: 16px) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur($blur) saturate(140%);
+  -webkit-backdrop-filter: blur($blur) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+@mixin glass-card {
+  @include glass-effect();
+  border-radius: $radius-lg;
+  box-shadow: $shadow-glass;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+  }
+}
+
+// 3D Effects
+@mixin transform-3d(
+  $x: 0,
+  $y: 0,
+  $z: 0,
+  $rotateX: 0,
+  $rotateY: 0,
+  $rotateZ: 0
+) {
+  transform: translate3d($x, $y, $z) rotateX($rotateX) rotateY($rotateY)
+    rotateZ($rotateZ);
+}
+
+@mixin card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform $transition-normal;
+
+  &:hover {
+    @include transform-3d(0, -8px, 0);
+  }
+}
+
+// Button Mixins
+@mixin button-glass {
+  @include glass-effect(0.1, 12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: $white;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-md;
+  padding: $spacing-md $spacing-xl;
+  cursor: pointer;
+  transition: all $transition-normal;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: left $transition-slow;
+  }
+
+  &:hover {
+    @include glass-effect(0.15, 16px);
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Input Mixins
+@mixin input-glass {
+  @include glass-effect(0.06, 8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  color: $white;
+  font-family: $font-family;
+  transition: all $transition-normal;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  &:focus {
+    outline: none;
+    @include glass-effect(0.12, 12px);
+    border-color: $brand-blue;
+    box-shadow: 0 0 0 2px rgba(0, 100, 145, 0.2);
+  }
+}
+
+// Animation Mixins
+@mixin float-animation($duration: 3s, $delay: 0s) {
+  animation: float $duration ease-in-out infinite;
+  animation-delay: $delay;
+}
+
+@mixin glow-animation($color: $brand-red, $duration: 2s) {
+  animation: glow $duration ease-in-out infinite;
+
+  @keyframes glow {
+    0%,
+    100% {
+      box-shadow: 0 0 5px rgba($color, 0.2);
+    }
+    50% {
+      box-shadow: 0 0 20px rgba($color, 0.6), 0 0 30px rgba($color, 0.4);
+    }
+  }
+}
+
+@mixin slide-in($direction: "up", $duration: 0.5s) {
+  @if $direction == "up" {
+    animation: slideInUp $duration ease-out;
+  } @else if $direction == "down" {
+    animation: slideInDown $duration ease-out;
+  } @else if $direction == "left" {
+    animation: slideInLeft $duration ease-out;
+  } @else if $direction == "right" {
+    animation: slideInRight $duration ease-out;
+  }
+}
+
+// Responsive Mixins
+@mixin mobile {
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: #{$breakpoint-md}) and (max-width: #{$breakpoint-lg - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$breakpoint-lg}) {
+    @content;
+  }
+}
+
+// Flexbox Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Grid Mixins
+@mixin grid-center {
+  display: grid;
+  place-items: center;
+}
+
+@mixin grid-responsive($columns: 2) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-lg;
+}
+
+// Text Mixins
+@mixin text-gradient($gradient: $primary-gradient) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin text-shadow($color: rgba(0, 0, 0, 0.3)) {
+  text-shadow: 0 2px 4px $color;
+}

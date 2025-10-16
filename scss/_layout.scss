@@ -1,0 +1,474 @@
+// Layout Components
+
+// Background Container
+.background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg-element {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.1;
+  pointer-events: none;
+
+  &.bg-element-1 {
+    width: 200px;
+    height: 200px;
+    background: $primary-gradient;
+    top: 10%;
+    left: 10%;
+    @include float-animation(8s, 0s);
+  }
+
+  &.bg-element-2 {
+    width: 150px;
+    height: 150px;
+    background: $secondary-gradient;
+    top: 60%;
+    right: 15%;
+    @include float-animation(6s, 2s);
+  }
+
+  &.bg-element-3 {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, $brand-orange, $brand-purple);
+    bottom: 20%;
+    left: 20%;
+    @include float-animation(10s, 4s);
+  }
+
+  &.bg-element-4 {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, $brand-purple, $brand-red);
+    top: 30%;
+    right: 30%;
+    @include float-animation(7s, 1s);
+  }
+}
+
+// Main Container
+.container {
+  min-height: 100vh;
+  @include flex-center;
+  padding: $spacing-lg;
+  position: relative;
+  z-index: 1;
+}
+
+// Brand Header
+.brand-header {
+  position: absolute;
+  top: $spacing-2xl;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+
+  .brand-logo {
+    @include flex-center;
+    @include flex-column;
+    gap: $spacing-sm;
+    text-align: center;
+
+    .logo-icon {
+      font-size: $font-size-3xl;
+      @include float-animation(3s);
+    }
+
+    h1 {
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      @include text-gradient();
+      margin-bottom: 0;
+      letter-spacing: 0.5px;
+    }
+
+    p {
+      font-size: $font-size-sm;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+// Auth Container
+.auth-container {
+  width: 100%;
+  max-width: 450px;
+  margin-top: $spacing-3xl;
+}
+
+// Auth Panel
+.auth-panel {
+  @include glass-card;
+  padding: $spacing-2xl;
+  position: relative;
+  overflow: hidden;
+
+  // Animated background elements
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 18px;
+    filter: blur(28px);
+    opacity: 0.4;
+    z-index: 0;
+    pointer-events: none;
+    animation: sprinkleFloat 6s ease-in-out infinite;
+  }
+
+  &::before {
+    background: linear-gradient(135deg, $brand-red, transparent);
+    left: -30px;
+    top: -20px;
+  }
+
+  &::after {
+    background: linear-gradient(135deg, $brand-blue, transparent);
+    right: -30px;
+    bottom: -20px;
+    animation-delay: 1.2s;
+  }
+
+  // Content positioning
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Auth Tabs
+.auth-tabs {
+  @include flex-center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xl;
+  position: relative;
+
+  .auth-tab {
+    @include button-glass;
+    padding: $spacing-sm $spacing-lg;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    border-radius: $radius-lg;
+    transition: all $transition-normal;
+
+    &.active {
+      background: $primary-gradient;
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: $shadow-glow;
+    }
+
+    &:not(.active) {
+      background: rgba(34, 48, 67, 0.8);
+      color: #d5dde5;
+
+      &:hover {
+        background: rgba(34, 48, 67, 1);
+        transform: translateY(-1px);
+      }
+    }
+  }
+}
+
+// Auth Forms Container
+.auth-forms {
+  position: relative;
+  min-height: 500px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+// Individual Auth Forms
+.auth-form {
+  position: absolute;
+  inset: 0;
+  @include flex-column;
+  gap: $spacing-lg;
+  padding: $spacing-md;
+  opacity: 0;
+  transform: rotateY(75deg) translateZ(-120px) scale(0.9);
+  transform-origin: 0% 50%;
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 400ms ease;
+
+  &.visible {
+    opacity: 1;
+    transform: rotateY(0deg) translateZ(0) scale(1);
+  }
+}
+
+// Form Header
+.form-header {
+  row-gap: 15px;
+  text-align: center;
+  margin-bottom: $spacing-lg;
+
+  h2 {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-sm;
+    @include text-gradient();
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: $font-size-sm;
+    margin-bottom: 0;
+  }
+}
+
+// Form Groups
+.form-group {
+  @include flex-column;
+  gap: $spacing-sm;
+
+  label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0;
+  }
+
+  input,
+  select {
+    @include input-glass;
+    padding: $spacing-md;
+    font-size: $font-size-sm;
+    animation: sauceGlow 4.8s ease-in-out infinite;
+
+    &:focus {
+      animation: none;
+      @include glass-effect(0.12, 12px);
+    }
+
+    &:hover:not(:focus) {
+      @include glass-effect(0.08, 10px);
+    }
+  }
+
+  select {
+    cursor: pointer;
+
+    option {
+      background: $panel;
+      color: $white;
+    }
+  }
+}
+
+// Form Row (for side-by-side inputs)
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-md;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Form Options
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  margin: $spacing-md 0;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+// Checkbox Container
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  cursor: pointer;
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.8);
+
+  input[type="checkbox"] {
+    display: none;
+  }
+
+  .checkmark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: $radius-sm;
+    position: relative;
+    transition: all $transition-fast;
+    background: transparent;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 6px;
+      height: 10px;
+      border: solid $white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      opacity: 0;
+      transition: opacity $transition-fast;
+    }
+  }
+
+  input:checked + .checkmark {
+    background: $primary-gradient;
+    border-color: $brand-red;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+// Links
+.forgot-password,
+.terms-link {
+  color: $brand-blue;
+  font-size: $font-size-sm;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: lighten($brand-blue, 20%);
+    text-decoration: underline;
+  }
+}
+
+// Submit Button
+.submit-btn {
+  @include button-glass;
+  width: 100%;
+  padding: $spacing-lg;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  margin: $spacing-lg 0;
+  position: relative;
+  overflow: hidden;
+
+  span {
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left $transition-slow;
+  }
+
+  &:hover {
+    .btn-shine {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+// Form Footer
+.form-footer {
+  text-align: center;
+  margin-top: $spacing-lg;
+
+  p {
+    font-size: $font-size-sm;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0;
+  }
+
+  .switch-form {
+    color: $brand-blue;
+    font-weight: $font-weight-medium;
+    text-decoration: none;
+    transition: all $transition-fast;
+
+    &:hover {
+      color: lighten($brand-blue, 20%);
+      text-decoration: underline;
+    }
+  }
+}
+
+// Auth Message
+.auth-message {
+  margin-top: $spacing-md;
+  min-height: 22px;
+  color: #ffd1d6;
+  font-size: $font-size-sm;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all $transition-normal;
+
+  &.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &.error {
+    color: #ff6b6b;
+    animation: errorShake 0.5s ease-in-out;
+  }
+
+  &.success {
+    color: #51cf66;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+}
+
+// Responsive Design
+@include mobile {
+  .container {
+    padding: $spacing-md;
+  }
+
+  .brand-header {
+    top: $spacing-lg;
+
+    .brand-logo {
+      h1 {
+        font-size: $font-size-xl;
+      }
+    }
+  }
+
+  .auth-panel {
+    padding: $spacing-lg;
+  }
+
+  .auth-forms {
+    min-height: 450px;
+  }
+}

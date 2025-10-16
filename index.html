@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dominos & Coldstone Nigeria - Login</title>
+    <link rel="stylesheet" href="scss/main.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="img/Primary-logo.png">
+  </head>
+  <body>
+    <div class="background-container">
+      <!-- Animated background elements -->
+      <div class="bg-element bg-element-1"></div>
+      <div class="bg-element bg-element-2"></div>
+      <div class="bg-element bg-element-3"></div>
+      <div class="bg-element bg-element-4"></div>
+    </div>
+
+    <div class="container">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <div class="logo-icon">
+            <img src="img/Primary-logo.png" alt="Dominos logo" width="70px" height="80px">
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-container">
+        <div class="auth-panel">
+
+          <div class="auth-forms">
+            <!-- Login Form -->
+            <form class="auth-form visible" id="loginForm">
+              <div class="form-header">
+                <h2>Welcome Back!</h2>
+                <p>Sign in to your account</p>
+              </div>
+
+              <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" name="email" required />
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="loginLocation">Select Location</label>
+                <select id="loginLocation" name="location" required>
+                  <option value="">Choose your state</option>
+                  <option value="lagos">Lagos</option>
+                  <option value="abuja">Abuja FCT</option>
+                  <option value="kano">Kano</option>
+                  <option value="ibadan">Ibadan</option>
+                  <option value="port-harcourt">Port Harcourt</option>
+                  <option value="benin">Benin City</option>
+                  <option value="kaduna">Kaduna</option>
+                  <option value="maiduguri">Maiduguri</option>
+                  <option value="zaria">Zaria</option>
+                  <option value="aba">Aba</option>
+                  <option value="jos">Jos</option>
+                  <option value="ilorin">Ilorin</option>
+                  <option value="oyo">Oyo</option>
+                  <option value="enugu">Enugu</option>
+                </select>
+              </div>
+
+              <div class="form-options">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="rememberMe" />
+                  <span class="checkmark"></span>
+                  Remember me
+                </label>
+                <a href="#" class="forgot-password">Forgot Password?</a>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <span>Sign In</span>
+                <div class="btn-shine"></div>
+              </button>
+
+              <div class="form-footer">
+                <p>
+                  Don't have an account?
+                  <a href="#" class="switch-form" data-target="signup"
+                    >Register now</a
+                  >
+                </p>
+              </div>
+
+              <div class="auth-message" id="loginMessage"></div>
+            </form>
+
+            <!-- Signup Form -->
+            <form class="auth-form" id="signupForm">
+              <div class="form-header">
+                <h2>Create Account</h2>
+                <p>Join us for the best pizza and ice cream experience</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="signupFirstName">First Name</label>
+                  <input
+                    type="text"
+                    id="signupFirstName"
+                    name="firstName"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="signupLastName">Last Name</label>
+                  <input
+                    type="text"
+                    id="signupLastName"
+                    name="lastName"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="signupEmail">Email Address</label>
+                <input type="email" id="signupEmail" name="email" required />
+              </div>
+
+              <div class="form-group">
+                <label for="signupPhone">Phone Number</label>
+                <input type="tel" id="signupPhone" name="phone" required />
+              </div>
+
+              <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input
+                  type="password"
+                  id="signupPassword"
+                  name="password"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="signupConfirmPassword">Confirm Password</label>
+                <input
+                  type="password"
+                  id="signupConfirmPassword"
+                  name="confirmPassword"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="signupLocation">Select Location</label>
+                <select id="signupLocation" name="location" required>
+                  <option value="">Choose your state</option>
+                  <option value="lagos">Lagos</option>
+                  <option value="abuja">Abuja FCT</option>
+                  <option value="kano">Kano</option>
+                  <option value="ibadan">Ibadan</option>
+                  <option value="port-harcourt">Port Harcourt</option>
+                  <option value="benin">Benin City</option>
+                  <option value="kaduna">Kaduna</option>
+                  <option value="maiduguri">Maiduguri</option>
+                  <option value="zaria">Zaria</option>
+                  <option value="aba">Aba</option>
+                  <option value="jos">Jos</option>
+                  <option value="ilorin">Ilorin</option>
+                  <option value="oyo">Oyo</option>
+                  <option value="enugu">Enugu</option>
+                </select>
+              </div>
+
+              <div class="form-options">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="agreeTerms" required />
+                  <span class="checkmark"></span>
+                  I agree to the
+                  <a href="#" class="terms-link">Terms & Conditions</a>
+                </label>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <span>Create Account</span>
+                <div class="btn-shine"></div>
+              </button>
+
+              <div class="form-footer">
+                <p>
+                  Already have an account?
+                  <a href="#" class="switch-form" data-target="login"
+                    >Login here</a
+                  >
+                </p>
+              </div>
+
+              <div class="auth-message" id="signupMessage"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
